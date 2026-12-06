@@ -1,0 +1,14 @@
+[
+    {
+        "testCase": "Valid Username and Password",
+        "Username" : "Admin",
+        "password" : "admin123",
+        "expectedResult" : "Dashboard" 
+    },
+    {
+        "testCase": "Invalid Username and Password",
+        "Username" : "Admin",
+        "password" : "invalid",
+        "expectedResult" : "Invalid credentials" 
+    }
+]

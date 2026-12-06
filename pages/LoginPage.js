@@ -1,4 +1,3 @@
-
 export class Login {
     constructor(page) {
         this.page = page;
@@ -7,7 +6,7 @@ export class Login {
         this.loginButton = page.getByRole('button', {name : "Login"});
     }
 
-    async goto() {
+    async gotoURL() {
         await this.page.goto('/');
     }
 
