@@ -1,18 +1,16 @@
-import { test, expect } from '@playwright/test';
-import {Login} from '../pages/LoginPage'
+import { test, expect } from '../fixtures/basefixtures';
+import LoginTestData from "../test-data/LoginTestData.json"
 
 test.describe.serial("Login Functionality", async => {
-    test("Valid Login", async ({page}) => {
-        const login = new Login(page);
-        await login.goto();
-        await login.login("Admin", "admin123");
-        await expect(page.locator("//h6")).toContainText("Dash");
-    })
-
-    test("InValid Login", async ({page}) => {
-        const login = new Login(page);
-        await login.goto();
-        await login.login("Invalid", "admin123");
-        await expect(page.getByText("Invalid credentials")).toBeVisible();
-    })
+    for(const testdata of LoginTestData) {
+        test(testdata.testCase, async ({LoggedinPage, page}) => {
+            await LoggedinPage.gotoURL();
+            await LoggedinPage.login(testdata.Username, testdata.password);
+            if(testdata.expectedResult === "Dashboard") {
+                await expect(page.locator("//h6")).toContainText(testdata.expectedResult);
+            } else {
+                await expect(page.locator("//p[text()='Invalid credentials']")).toHaveText(testdata.expectedResult);
+            }
+        })
+    }
 })
