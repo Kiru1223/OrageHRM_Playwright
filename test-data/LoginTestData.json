@@ -1,12 +1,12 @@
 [
     {
-        "testCase": "Valid Username and Password",
+        "testCase": "Valid Cerdential",
         "Username" : "Admin",
         "password" : "admin123",
         "expectedResult" : "Dashboard" 
     },
     {
-        "testCase": "Invalid Username and Password",
+        "testCase": "Invalid Cerdential",
         "Username" : "Admin",
         "password" : "invalid",
         "expectedResult" : "Invalid credentials" 

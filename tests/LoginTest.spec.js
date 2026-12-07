@@ -1,15 +1,21 @@
 import { test, expect } from '../fixtures/basefixtures';
 import LoginTestData from "../test-data/LoginTestData.json"
+import {MESSAGES} from '../utils/Constants';
 
 test.describe.serial("Login Functionality", async => {
+    test("Verify Login title", async ({LoggedinPage}) => {
+        await LoggedinPage.gotoURL();
+        await LoggedinPage.verifyLoginTitle();
+    })
+    
     for(const testdata of LoginTestData) {
-        test(testdata.testCase, async ({LoggedinPage, page}) => {
+        test(testdata.testCase, async ({LoggedinPage, DashboardPage}) => {
             await LoggedinPage.gotoURL();
             await LoggedinPage.login(testdata.Username, testdata.password);
-            if(testdata.expectedResult === "Dashboard") {
-                await expect(page.locator("//h6")).toContainText(testdata.expectedResult);
+        if(testdata.expectedResult === MESSAGES.DASHBOARDTITLE) {
+                await DashboardPage.verifyDashboardTitle();
             } else {
-                await expect(page.locator("//p[text()='Invalid credentials']")).toHaveText(testdata.expectedResult);
+                await LoggedinPage.verifyInvalidLoggedinTitle();
             }
         })
     }
