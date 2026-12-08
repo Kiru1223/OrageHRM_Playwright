@@ -3,13 +3,19 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "clean": "rimraf playwright-report test-results allure-results allure-report",
+    "test": "npm run clean && npx playwright test",
+    "allure": "allure serve allure-results"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.16.0"
   }
 }
